@@ -1,0 +1,44 @@
+-- 0214_seed_20261220T103912Z_01_posts.sql: data seed from pipeline:load run.
+-- Generated:  2026-12-20T10:39:18.145802+00:00
+-- Run started: 2026-12-20T10:39:12.235795+00:00
+-- Source: data/working/load manifest from this run.
+--
+-- Idempotent: every row is an upsert keyed by the table's
+-- natural unique constraint, and every child resolves its
+-- parents through that same key.  Row ids are never copied —
+-- the destination allocates them — so re-applying refreshes the
+-- row it belongs to instead of colliding with an id D1 already
+-- owns.  Wrangler's migration tracking normally prevents
+-- re-apply; the upsert is defense in depth for partial /
+-- interrupted re-runs, and a conflict target the destination
+-- cannot satisfy aborts the apply instead of dropping rows.
+--
+-- Chunk: 01_posts (1/5)
+-- Tables: imported_vibe_posts.
+-- Pipeline-state tables (processing_runs, pipeline_artifacts)
+-- are intentionally excluded — they're per-run bookkeeping.
+
+INSERT INTO "imported_vibe_posts" ("reddit_post_id", "title", "cleaned_title", "selftext", "author", "created_utc", "permalink", "url", "subreddit", "vibe_summary", "status", "error_info", "processing_run_id", "created_at", "updated_at", "reference_title", "reference_igdb_id")
+VALUES ('1yhuvhf', 'Games that make you feel like a trader in an apocalypse', 'Games that make you feel like a trader in an apocalypse', 'Honestly, any sort of post-apocalyptic building or management game would be great, but I''m especially something that puts you in the role of a shopkeep or traveling trader. Action optional, scavenging and/or crafting appreciated.  
+I''ve played the demo for Probably Stolen and might pick that up. Tried out The Walking Trade but it''s a bit frantic for what I''m looking for. Endzone: A World Apart and Frostpunk were a good fit for the more management-focused side.', 'LightoRaito', 1796940167, '/r/GamesThatFeelLike/comments/1yhuvhf/games_that_make_you_feel_like_a_trader_in_an/', 'https://www.reddit.com/gallery/1yhuvhf', 'GamesThatFeelLike', 'A lonely post-apocalyptic trading post: scavenged goods, scarce supplies, and cautious barter.', 'skipped', 'no enriched recommendation matches', NULL, '2026-12-20 10:39:18', '2026-12-20 10:39:18', NULL, NULL)
+ON CONFLICT(reddit_post_id) DO UPDATE SET "title"=excluded."title", "cleaned_title"=excluded."cleaned_title", "selftext"=excluded."selftext", "author"=excluded."author", "created_utc"=excluded."created_utc", "permalink"=excluded."permalink", "url"=excluded."url", "subreddit"=excluded."subreddit", "vibe_summary"=excluded."vibe_summary", "status"=excluded."status", "error_info"=excluded."error_info", "processing_run_id"=excluded."processing_run_id", "updated_at"=excluded."updated_at", "reference_title"=excluded."reference_title", "reference_igdb_id"=excluded."reference_igdb_id";
+INSERT INTO "imported_vibe_posts" ("reddit_post_id", "title", "cleaned_title", "selftext", "author", "created_utc", "permalink", "url", "subreddit", "vibe_summary", "status", "error_info", "processing_run_id", "created_at", "updated_at", "reference_title", "reference_igdb_id")
+VALUES ('1yhxhki', 'Is there any game like bioshock', 'Is there any game like bioshock', 'Im feeling sooooo empty after i finished the main game and the dlcs 5 months ago
+
+And no game couldn''t made me feel like i felt when i played bioshock
+
+The story, Elizabeth, Multiverse Theory, the lore itself, that evening in paris with la vie un rose played on 
+
+Just how wonderful, beautiful and i might say nostalgic
+
+Plzzz recomend any game like this ', 'Tefa7ii', 1796947437, '/r/GamesThatFeelLike/comments/1yhxhki/is_there_any_game_like_bioshock/', 'https://www.reddit.com/r/GamesThatFeelLike/comments/1yhxhki/is_there_any_game_like_bioshock/', 'GamesThatFeelLike', 'Drowned art-deco wonder, eerie powers, and a bittersweet multiverse afterglow.', 'publishable', NULL, NULL, '2026-12-20 10:39:18', '2026-12-20 10:39:18', 'BioShock Infinite', 538)
+ON CONFLICT(reddit_post_id) DO UPDATE SET "title"=excluded."title", "cleaned_title"=excluded."cleaned_title", "selftext"=excluded."selftext", "author"=excluded."author", "created_utc"=excluded."created_utc", "permalink"=excluded."permalink", "url"=excluded."url", "subreddit"=excluded."subreddit", "vibe_summary"=excluded."vibe_summary", "status"=excluded."status", "error_info"=excluded."error_info", "processing_run_id"=excluded."processing_run_id", "updated_at"=excluded."updated_at", "reference_title"=excluded."reference_title", "reference_igdb_id"=excluded."reference_igdb_id";
+INSERT INTO "imported_vibe_posts" ("reddit_post_id", "title", "cleaned_title", "selftext", "author", "created_utc", "permalink", "url", "subreddit", "vibe_summary", "status", "error_info", "processing_run_id", "created_at", "updated_at", "reference_title", "reference_igdb_id")
+VALUES ('1yi1srd', 'Games that feel like a dark gentleman’s office', 'Games that feel like a dark gentleman’s office', 'Maybe a narrative story game, mystery game, or RPG? detective, philosopher, poet, sage, gentleman vibe. I like Sherlock Holmes games, Pentiment, Ken follett’s pillars of fire, etc. ', 'Backshot14', 1796960573, '/r/GamesThatFeelLike/comments/1yi1srd/games_that_feel_like_a_dark_gentlemans_office/', 'https://www.reddit.com/gallery/1yi1srd', 'GamesThatFeelLike', 'A dim, book-lined gentleman’s office with detective, philosopher, and poet overtones.', 'skipped', 'no enriched recommendation matches', NULL, '2026-12-20 10:39:18', '2026-12-20 10:39:18', NULL, NULL)
+ON CONFLICT(reddit_post_id) DO UPDATE SET "title"=excluded."title", "cleaned_title"=excluded."cleaned_title", "selftext"=excluded."selftext", "author"=excluded."author", "created_utc"=excluded."created_utc", "permalink"=excluded."permalink", "url"=excluded."url", "subreddit"=excluded."subreddit", "vibe_summary"=excluded."vibe_summary", "status"=excluded."status", "error_info"=excluded."error_info", "processing_run_id"=excluded."processing_run_id", "updated_at"=excluded."updated_at", "reference_title"=excluded."reference_title", "reference_igdb_id"=excluded."reference_igdb_id";
+INSERT INTO "imported_vibe_posts" ("reddit_post_id", "title", "cleaned_title", "selftext", "author", "created_utc", "permalink", "url", "subreddit", "vibe_summary", "status", "error_info", "processing_run_id", "created_at", "updated_at", "reference_title", "reference_igdb_id")
+VALUES ('1yi2nms', 'Games that feel like Serving in military BUT Peacetime military where there is no Gunfight just simulator. Peaceful', 'Games that feel like Serving in military BUT Peacetime military where there is no Gunfight just simulator. Peaceful', '', 'AK74MKalashnikov', 1796963350, '/r/GamesThatFeelLike/comments/1yi2nms/games_that_feel_like_serving_in_military_but/', 'https://i.redd.it/3ue5lcdmyu6i1.jpeg', 'GamesThatFeelLike', 'Quiet logistics, empty patrols, and the strange boredom of peacetime service.', 'publishable', NULL, NULL, '2026-12-20 10:39:18', '2026-12-20 10:39:18', NULL, NULL)
+ON CONFLICT(reddit_post_id) DO UPDATE SET "title"=excluded."title", "cleaned_title"=excluded."cleaned_title", "selftext"=excluded."selftext", "author"=excluded."author", "created_utc"=excluded."created_utc", "permalink"=excluded."permalink", "url"=excluded."url", "subreddit"=excluded."subreddit", "vibe_summary"=excluded."vibe_summary", "status"=excluded."status", "error_info"=excluded."error_info", "processing_run_id"=excluded."processing_run_id", "updated_at"=excluded."updated_at", "reference_title"=excluded."reference_title", "reference_igdb_id"=excluded."reference_igdb_id";
+INSERT INTO "imported_vibe_posts" ("reddit_post_id", "title", "cleaned_title", "selftext", "author", "created_utc", "permalink", "url", "subreddit", "vibe_summary", "status", "error_info", "processing_run_id", "created_at", "updated_at", "reference_title", "reference_igdb_id")
+VALUES ('1yi3mv6', 'Games that capture early 2000s streetball/NBA culture?', 'Games that capture early 2000s streetball/NBA culture?', '', 'naydenthegreatone', 1796966596, '/r/GamesThatFeelLike/comments/1yi3mv6/games_that_capture_early_2000s_streetballnba/', 'https://www.reddit.com/gallery/1yi3mv6', 'GamesThatFeelLike', 'Baggy jerseys, asphalt courts, and early-2000s streetball swagger.', 'publishable', NULL, NULL, '2026-12-20 10:39:18', '2026-12-20 10:39:18', NULL, NULL)
+ON CONFLICT(reddit_post_id) DO UPDATE SET "title"=excluded."title", "cleaned_title"=excluded."cleaned_title", "selftext"=excluded."selftext", "author"=excluded."author", "created_utc"=excluded."created_utc", "permalink"=excluded."permalink", "url"=excluded."url", "subreddit"=excluded."subreddit", "vibe_summary"=excluded."vibe_summary", "status"=excluded."status", "error_info"=excluded."error_info", "processing_run_id"=excluded."processing_run_id", "updated_at"=excluded."updated_at", "reference_title"=excluded."reference_title", "reference_igdb_id"=excluded."reference_igdb_id";
